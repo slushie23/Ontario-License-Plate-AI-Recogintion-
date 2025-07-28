@@ -1,6 +1,6 @@
 import os
 import segmentation
-import joblib  # ✅ fixed import
+import joblib  
 
 # Load the model
 current_dir = os.path.dirname(os.path.realpath(__file__))

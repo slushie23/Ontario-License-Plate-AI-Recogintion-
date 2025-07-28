@@ -6,22 +6,22 @@ import matplotlib.patches as patches
 import matplotlib.pyplot as plt
 import CCA2
 
-# Invert the license plate region to make characters white on black
+# Invert the license plate region to make characters white
 license_plate = np.invert(CCA2.plate_like_objects[0])
 
-# 🔧 Add a 3-pixel black border to disconnect edge characters from the frame
+#  black border to disconnect edge characters from the frame
 border_thickness = 3
 license_plate[:border_thickness, :] = 0                    # top
 license_plate[-border_thickness*2:, :] = 0                   # bottom
 license_plate[:, :border_thickness] = 0                    # left
 license_plate[:, -border_thickness:] = 0                   # right
 
-# 🔧 Hardcoded blackout box to remove center crown/emblem
+# blackout box to remove center crown
 h, w = license_plate.shape
 crown_top = int(0.2 * h)
 crown_bottom = int(0.8 * h)
 crown_left = int(0.5 * w)
-crown_right = int(0.58 * w)
+crown_right = int(0.62 * w)
 license_plate[crown_top:crown_bottom, crown_left:crown_right] = 0
 
 # Label connected components

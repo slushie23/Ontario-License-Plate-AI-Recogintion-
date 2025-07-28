@@ -30,7 +30,7 @@ for region in regionprops(label_image):
 
     print(f"Region: height={region_height}, width={region_width}, ratio={aspect_ratio:.2f}")
 
-    # Relaxed filtering
+    # iltering plate candidates
     if (min_height <= region_height <= max_height and
         min_width <= region_width <= max_width and
         1.5 < aspect_ratio < 7):  # plate width is usually much greater than height
